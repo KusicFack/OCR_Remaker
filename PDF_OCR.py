@@ -4,12 +4,12 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 import fitz
 
-input_path = "./test2.pdf"
+input_path = "./test.pdf"
 pdf_doc = fitz.open(input_path)
 page_size = (pdf_doc[0].rect.width, pdf_doc[0].rect.height)
 
 pdfmetrics.registerFont(TTFont('SimSun', 'SimSun.ttf'))
-output_path = "output/result2.pdf"
+output_path = "output/result.pdf"
 c = canvas.Canvas(output_path, pagesize=page_size)
 
 ocr = PaddleOCR(device="gpu",
